@@ -1,0 +1,85 @@
+@startuml
+
+participant User as "用户"
+participant Frontend as "前端应用"
+participant BackendAPI as "后端API"
+participant UserService as "用户服务"
+participant TripService as "行程服务"
+participant ChatHistoryService as "聊天历史服务"
+participant AIService as "AI服务"
+participant DeepSeekAPI as "DeepSeek API"
+participant WeatherService as "天气服务"
+participant AttractionService as "景点服务"
+database Database as "数据库"
+
+== 1. 用户登录流程 ==
+
+User -> Frontend: 1. 输入用户名和密码
+Frontend -> BackendAPI: 2. POST /api/login
+BackendAPI -> UserService: 3. 验证用户凭证
+UserService -> Database: 4. 查询用户信息
+Database --> UserService: 5. 返回用户数据
+UserService --> BackendAPI: 6. 返回验证结果
+BackendAPI --> Frontend: 7. 返回登录结果
+Frontend --> User: 8. 显示登录成功/失败
+
+== 2. AI聊天助手流程 ==
+
+User -> Frontend: 9. 发送聊天消息
+Frontend -> BackendAPI: 10. POST /api/chat
+BackendAPI -> BackendAPI: 11. 生成/使用session_id
+BackendAPI -> ChatHistoryService: 12. 保存用户消息
+ChatHistoryService --> BackendAPI: 13. 保存成功
+BackendAPI -> ChatHistoryService: 14. 获取聊天历史
+ChatHistoryService --> BackendAPI: 15. 返回历史消息
+BackendAPI -> AIService: 16. 调用AI聊天服务
+AIService -> AIService: 17. 构建请求消息
+AIService -> DeepSeekAPI: 18. POST 请求AI生成
+DeepSeekAPI --> AIService: 19. 返回AI响应
+AIService --> BackendAPI: 20. 返回AI响应结果
+BackendAPI -> ChatHistoryService: 21. 保存AI响应
+ChatHistoryService --> BackendAPI: 22. 保存成功
+BackendAPI --> Frontend: 23. 返回响应消息和session_id
+Frontend --> User: 24. 显示AI回复
+
+== 3. 行程规划流程 ==
+
+User -> Frontend: 25. 输入目的地和天数
+Frontend -> BackendAPI: 26. POST /api/trips
+BackendAPI -> TripService: 27. 创建行程
+TripService -> Database: 28. 保存行程数据
+Database --> TripService: 29. 保存成功
+TripService --> BackendAPI: 30. 返回行程信息
+BackendAPI --> Frontend: 31. 返回行程创建结果
+Frontend --> User: 32. 显示行程创建成功
+
+== 4. 天气查询流程 ==
+
+User -> Frontend: 33. 输入城市名称
+Frontend -> BackendAPI: 34. GET /api/weather?city=城市名
+BackendAPI -> WeatherService: 35. 获取天气信息
+WeatherService --> BackendAPI: 36. 返回天气数据
+BackendAPI --> Frontend: 37. 返回天气信息
+Frontend --> User: 38. 显示天气结果
+
+== 5. 景点查询流程 ==
+
+User -> Frontend: 39. 浏览景点页面
+Frontend -> BackendAPI: 40. GET /api/attractions
+BackendAPI -> AttractionService: 41. 获取景点列表
+AttractionService --> BackendAPI: 42. 返回景点数据
+BackendAPI --> Frontend: 43. 返回景点列表
+Frontend --> User: 44. 显示景点列表
+
+== 6. 用户资料更新流程 ==
+
+User -> Frontend: 45. 修改个人资料
+Frontend -> BackendAPI: 46. PUT /api/users/{user_id}/profile
+BackendAPI -> UserService: 47. 更新用户信息
+UserService -> Database: 48. 保存更新数据
+Database --> UserService: 49. 保存成功
+UserService --> BackendAPI: 50. 返回更新结果
+BackendAPI --> Frontend: 51. 返回更新成功
+Frontend --> User: 52. 显示更新成功
+
+@enduml

@@ -1,0 +1,49 @@
+@startuml
+
+participant User as "用户"
+participant Frontend as "前端应用"
+participant BackendAPI as "后端API"
+participant ChatHistoryService as "聊天历史服务"
+participant AIService as "AI服务"
+participant DeepSeekAPI as "DeepSeek API"
+
+== AI聊天助手核心流程 ==
+
+User -> Frontend: 1. 发送聊天消息
+Frontend -> BackendAPI: 2. POST /api/chat
+BackendAPI -> BackendAPI: 3. 生成/使用session_id
+BackendAPI -> ChatHistoryService: 4. 保存用户消息
+ChatHistoryService --> BackendAPI: 5. 保存成功
+BackendAPI -> ChatHistoryService: 6. 获取聊天历史
+ChatHistoryService --> BackendAPI: 7. 返回历史消息
+BackendAPI -> AIService: 8. 调用AI聊天服务
+AIService -> AIService: 9. 构建请求消息
+AIService -> DeepSeekAPI: 10. POST 请求AI生成
+DeepSeekAPI --> AIService: 11. 返回AI响应
+AIService --> BackendAPI: 12. 返回AI响应结果
+BackendAPI -> ChatHistoryService: 13. 保存AI响应
+ChatHistoryService --> BackendAPI: 14. 保存成功
+BackendAPI --> Frontend: 15. 返回响应消息和session_id
+Frontend --> User: 16. 显示AI回复
+
+== 异常处理流程 ==
+
+User -> Frontend: 17. 发送聊天消息
+Frontend -> BackendAPI: 18. POST /api/chat
+BackendAPI -> BackendAPI: 19. 生成/使用session_id
+BackendAPI -> ChatHistoryService: 20. 保存用户消息
+ChatHistoryService --> BackendAPI: 21. 保存成功
+BackendAPI -> ChatHistoryService: 22. 获取聊天历史
+ChatHistoryService --> BackendAPI: 23. 返回历史消息
+BackendAPI -> AIService: 24. 调用AI聊天服务
+AIService -> DeepSeekAPI: 25. POST 请求AI生成
+DeepSeekAPI --> AIService: 26. 网络超时/错误
+AIService -> AIService: 27. 尝试重试 (最多3次)
+AIService -> AIService: 28. 触发降级响应
+AIService --> BackendAPI: 29. 返回降级响应
+BackendAPI -> ChatHistoryService: 30. 保存AI响应
+ChatHistoryService --> BackendAPI: 31. 保存成功
+BackendAPI --> Frontend: 32. 返回降级响应和session_id
+Frontend --> User: 33. 显示降级回复
+
+@enduml

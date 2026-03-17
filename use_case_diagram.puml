@@ -1,0 +1,122 @@
+@startuml
+
+left to right direction
+skinparam packageStyle rectangle
+skinparam monochrome true
+skinparam handwritten false
+
+title AI-Driven Travel Planning Website - Use Case Diagram
+
+actor "Tourist\n(Registered User)" as User
+actor "AI Assistant" as AI
+actor "Weather Service" as Weather
+actor "Database" as DB
+
+package "AI Travel Planning System" {
+    
+    usecase "Register Account" as UC1
+    usecase "Login to System" as UC2
+    usecase "View Home Page" as UC3
+    usecase "Browse Attractions" as UC4
+    usecase "View Attraction Details" as UC5
+    usecase "Plan Trip Itinerary" as UC6
+    usecase "View Profile" as UC7
+    usecase "Manage Account Settings" as UC8
+    usecase "Chat with AI Assistant" as UC9
+    usecase "Get Weather Information" as UC10
+    usecase "Save Trip Plan" as UC11
+    usecase "View Saved Trips" as UC12
+    usecase "Upload Avatar" as UC13
+    usecase "Change Password" as UC14
+    usecase "Update Personal Info" as UC15
+    usecase "View Trip on Map" as UC16
+    
+    usecase "Provide Travel Advice" as AI1
+    usecase "Recommend Attractions" as AI2
+    usecase "Generate Itinerary" as AI3
+    usecase "Answer Travel Questions" as AI4
+    
+    usecase "Fetch Current Weather" as W1
+    usecase "Get Weather Forecast" as W2
+    
+    usecase "Store User Data" as DB1
+    usecase "Store Trip Plans" as DB2
+    usecase "Store Chat History" as DB3
+}
+
+' User relationships
+User --> UC1
+User --> UC2
+User --> UC3
+User --> UC4
+User --> UC5
+User --> UC6
+User --> UC7
+User --> UC8
+User --> UC9
+User --> UC10
+User --> UC11
+User --> UC12
+User --> UC13
+User --> UC14
+User --> UC15
+User --> UC16
+
+' AI relationships
+UC9 ..> AI1 : <<includes>>
+UC9 ..> AI2 : <<includes>>
+UC9 ..> AI3 : <<includes>>
+UC9 ..> AI4 : <<includes>>
+AI --> AI1
+AI --> AI2
+AI --> AI3
+AI --> AI4
+
+' Weather relationships
+UC10 ..> W1 : <<includes>>
+UC10 ..> W2 : <<includes>>
+Weather --> W1
+Weather --> W2
+
+' Database relationships
+UC1 ..> DB1 : <<uses>>
+UC2 ..> DB1 : <<uses>>
+UC7 ..> DB1 : <<uses>>
+UC8 ..> DB1 : <<uses>>
+UC13 ..> DB1 : <<uses>>
+UC14 ..> DB1 : <<uses>>
+UC15 ..> DB1 : <<uses>>
+UC6 ..> DB2 : <<uses>>
+UC11 ..> DB2 : <<uses>>
+UC12 ..> DB2 : <<uses>>
+UC9 ..> DB3 : <<uses>>
+DB --> DB1
+DB --> DB2
+DB --> DB3
+
+' Include relationships between use cases
+UC8 ..> UC13 : <<includes>>
+UC8 ..> UC14 : <<includes>>
+UC8 ..> UC15 : <<includes>>
+
+UC6 ..> UC16 : <<includes>>
+UC6 ..> UC10 : <<includes>>
+
+UC4 ..> UC5 : <<includes>>
+
+note right of AI
+  Uses DeepSeek API
+  & jieba NLP
+end note
+
+note bottom of Weather
+  Real-time weather
+  data with cache
+end note
+
+note left of DB
+  MySQL Database
+  with user logs
+end note
+
+@enduml

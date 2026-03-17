@@ -1,0 +1,316 @@
+.layout {
+  min-height: 100vh;
+  background: #f0f2f5;
+}
+
+.header {
+  background: #001529;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+}
+
+.logo {
+  color: white;
+  font-size: 18px;
+  font-weight: bold;
+  margin-right: 20px;
+  white-space: nowrap;
+}
+
+.content {
+  padding: 20px;
+}
+
+.site-layout-content {
+  background: white;
+  padding: 24px;
+  border-radius: 8px;
+  min-height: 400px;
+}
+
+.hero-section {
+  text-align: center;
+  padding: 40px 16px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 12px;
+  color: white;
+  margin-bottom: 24px;
+}
+
+.hero-section h1 {
+  color: white !important;
+  margin-bottom: 12px;
+  font-size: 28px;
+}
+
+.hero-description {
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 24px;
+}
+
+.section {
+  margin-bottom: 32px;
+}
+
+.attractions-page,
+.trip-planner,
+.profile-page,
+.attraction-detail {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* 响应式设计 - 平板设备 */
+@media (min-width: 768px) {
+  .header {
+    padding: 0 30px;
+  }
+  
+  .logo {
+    font-size: 20px;
+    margin-right: 30px;
+  }
+  
+  .content {
+    padding: 30px;
+  }
+  
+  .site-layout-content {
+    padding: 32px;
+    min-height: 500px;
+  }
+  
+  .hero-section {
+    padding: 50px 20px;
+    margin-bottom: 32px;
+  }
+  
+  .hero-section h1 {
+    font-size: 32px;
+    margin-bottom: 16px;
+  }
+  
+  .hero-description {
+    font-size: 18px;
+    margin-bottom: 28px;
+  }
+  
+  .section {
+    margin-bottom: 40px;
+  }
+}
+
+/* 响应式设计 - 桌面设备 */
+@media (min-width: 1024px) {
+  .header {
+    padding: 0 50px;
+  }
+  
+  .logo {
+    font-size: 24px;
+    margin-right: 40px;
+  }
+  
+  .content {
+    padding: 50px;
+  }
+  
+  .site-layout-content {
+    padding: 40px;
+    min-height: 600px;
+  }
+  
+  .hero-section {
+    padding: 60px 40px;
+    margin-bottom: 40px;
+  }
+  
+  .hero-section h1 {
+    font-size: 36px;
+    margin-bottom: 20px;
+  }
+  
+  .hero-description {
+    font-size: 20px;
+    margin-bottom: 32px;
+  }
+  
+  .section {
+    margin-bottom: 48px;
+  }
+}
+
+/* 导航菜单响应式调整 */
+@media (max-width: 767px) {
+  .ant-menu-horizontal {
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+  
+  .ant-menu-item {
+    padding: 0 12px !important;
+  }
+  
+  .header .ant-space {
+    margin-left: 10px;
+  }
+  
+  .header .ant-btn {
+    padding: 4px 12px;
+  }
+}
+
+/* 卡片和网格响应式调整 */
+@media (max-width: 575px) {
+  .ant-row {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+  
+  .ant-col {
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+  }
+  
+  .ant-card {
+    margin-bottom: 16px;
+  }
+  
+  .ant-card-cover img {
+    height: 140px !important;
+  }
+  
+  .ant-typography {
+    word-break: break-word;
+  }
+}
+
+/* 天气卡片响应式调整 */
+@media (max-width: 767px) {
+  .weather-card {
+    margin-bottom: 20px;
+  }
+}
+
+/* 聊天助手响应式调整 */
+@media (max-width: 767px) {
+  .chat-assistant {
+    width: 90% !important;
+    right: 5% !important;
+    bottom: 20px !important;
+  }
+  
+  .chat-assistant-content {
+    max-height: 400px !important;
+  }
+}
+
+/* 表单响应式调整 */
+@media (max-width: 575px) {
+  .ant-form-item {
+    margin-bottom: 16px;
+  }
+  
+  .ant-form-item-control-input {
+    min-height: 32px;
+  }
+  
+  .ant-btn {
+    width: 100%;
+    margin-bottom: 8px;
+  }
+  
+  .ant-space {
+    width: 100%;
+  }
+  
+  .ant-space-item {
+    width: 100%;
+  }
+}
+
+/* 票务信息样式 */
+.ticket-info {
+  margin-top: 20px;
+}
+
+.ticket-section {
+  margin-bottom: 16px;
+}
+
+.ticket-item {
+  margin-bottom: 8px;
+  line-height: 1.5;
+}
+
+.booking-channel {
+  margin-bottom: 16px;
+}
+
+.booking-channel p {
+  margin: 4px 0 0 20px;
+}
+
+.time-info {
+  margin-bottom: 8px;
+  line-height: 1.5;
+}
+
+/* 票务信息响应式调整 */
+@media (max-width: 575px) {
+  .ticket-info {
+    margin-top: 16px;
+  }
+  
+  .ticket-section h5 {
+    font-size: 14px;
+    margin-bottom: 8px;
+  }
+  
+  .ticket-item {
+    font-size: 14px;
+  }
+  
+  .booking-channel p {
+    font-size: 14px;
+    margin-left: 16px;
+  }
+  
+  .time-info {
+    font-size: 14px;
+  }
+  
+  .ant-list-item {
+    font-size: 14px;
+    padding: 4px 0;
+  }
+}
+
+@media (min-width: 768px) {
+  .ticket-info {
+    margin-top: 24px;
+  }
+  
+  .ticket-section h5 {
+    font-size: 16px;
+  }
+  
+  .ticket-item {
+    font-size: 15px;
+  }
+  
+  .booking-channel p {
+    font-size: 15px;
+  }
+  
+  .time-info {
+    font-size: 15px;
+  }
+}

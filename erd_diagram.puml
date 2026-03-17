@@ -1,0 +1,113 @@
+@startuml AI Trip ERD
+
+!define pkey <color:royalblue><&key></color>
+!define fkey <color:orange><&link-intact></color>
+!define not_null <color:red><&asterisk></color>
+
+hide circle
+hide empty members
+
+skinparam linetype ortho
+skinparam class {
+    BackgroundColor<<entity>> AliceBlue
+    BackgroundColor<<relationship>> LightYellow
+    ArrowColor Black
+    BorderColor Black
+}
+
+entity "users" as users {
+  +pkey id: INT <<PK>>
+  +not_null username: VARCHAR(50) <<UK>>
+  +not_null password: VARCHAR(255)
+  +email: VARCHAR(100)
+  +phone: VARCHAR(20)
+  +real_name: VARCHAR(50)
+  +bio: TEXT
+  +avatar: VARCHAR(255)
+  +notify_email: BOOLEAN
+  +notify_push: BOOLEAN
+  +data_sharing: BOOLEAN
+  +created_at: TIMESTAMP
+  +updated_at: TIMESTAMP
+}
+
+entity "trips" as trips {
+  +pkey id: INT <<PK>>
+  +fkey user_id: INT <<FK>>
+  +not_null name: VARCHAR(100)
+  +destination: VARCHAR(50)
+  +days: INT
+  +notes: TEXT
+  +created_at: TIMESTAMP
+}
+
+entity "trip_attractions" as trip_attractions {
+  +pkey id: INT <<PK>>
+  +fkey trip_id: INT <<FK>>
+  +not_null attraction_id: INT
+  +order_index: INT
+}
+
+entity "chat_history" as chat_history {
+  +pkey id: INT <<PK>>
+  +fkey user_id: INT <<FK>>
+  +not_null session_id: VARCHAR(100)
+  +not_null role: VARCHAR(20)
+  +not_null content: TEXT
+  +created_at: TIMESTAMP
+}
+
+entity "user_operation_logs" as user_operation_logs {
+  +pkey id: INT <<PK>>
+  +fkey user_id: INT <<FK>>
+  +not_null operation_type: VARCHAR(50)
+  +operation_details: TEXT
+  +ip_address: VARCHAR(50)
+  +user_agent: VARCHAR(255)
+  +created_at: TIMESTAMP
+}
+
+users ||..o{ trips : "has"
+trips ||..o{ trip_attractions : "contains"
+users ||..o{ chat_history : "has"
+users ||..o{ user_operation_logs : "generates"
+
+note right of users
+  Primary key: id
+  Unique key: username
+  Index: idx_username
+end note
+
+note right of trips
+  Primary key: id
+  Foreign key: user_id -> users.id (ON DELETE CASCADE)
+  Index: idx_user_id
+end note
+
+note right of trip_attractions
+  Primary key: id
+  Foreign key: trip_id -> trips.id (ON DELETE CASCADE)
+  Index: idx_trip_id
+end note
+
+note right of chat_history
+  Primary key: id
+  Foreign key: user_id -> users.id (ON DELETE SET NULL)
+  Index: idx_session_id, idx_user_id
+end note
+
+note right of user_operation_logs
+  Primary key: id
+  Foreign key: user_id -> users.id (ON DELETE CASCADE)
+  Index: idx_user_id, idx_operation_type
+end note
+
+legend right
+  |=| Legend |
+  | <&key> | Primary Key |
+  | <&link-intact> | Foreign Key |
+  | <&asterisk> | Not Null |
+  | ||..o{ | One-to-Many |
+endlegend
+
+@enduml

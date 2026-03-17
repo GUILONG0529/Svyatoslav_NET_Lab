@@ -1,0 +1,189 @@
+@startuml
+
+skinparam backgroundColor #FFFFFF
+skinparam componentStyle rectangle
+skinparam roundcorner 5
+skinparam shadowing false
+skinparam classFontSize 12
+skinparam classAttributeFontSize 10
+skinparam classOperationFontSize 10
+skinparam arrowFontSize 10
+
+' 前端类
+package "Frontend" {
+    ' AuthContext
+    class AuthProvider {
+        - user: object
+        + login(userData: object): void
+        + logout(): void
+    }
+    
+    ' 组件
+    class ChatAssistant {
+        - user: object
+        - visible: boolean
+        - messages: array
+        - inputText: string
+        - loading: boolean
+        - sessionId: string
+        + handleSend(): Promise<void>
+        + handleClearHistory(): Promise<void>
+        + handleKeyPress(e: Event): void
+    }
+    
+    class MapComponent {
+        - position: array
+        + render(): JSX.Element
+    }
+    
+    class WeatherCard {
+        - city: string
+        - weather: object
+        - loading: boolean
+        - isLocating: boolean
+        + loadWeather(targetCity: string): Promise<void>
+        + getCurrentLocation(): void
+        + getUvTip(uvIndex: number): object
+    }
+    
+    ' API服务
+    class APIService {
+        + fetchAttractions(): Promise<array>
+        + fetchWeather(city: string): Promise<object>
+        + sendChatMessage(message: string, sessionId: string, userId: number): Promise<object>
+        + clearChatHistory(sessionId: string): Promise<object>
+        + login(username: string, password: string): Promise<object>
+        + register(username: string, password: string): Promise<object>
+        + saveTrip(tripData: object): Promise<object>
+        + fetchTrips(userId: number): Promise<array>
+        + fetchUserProfile(userId: number): Promise<object>
+        + updateUserProfile(userId: number, profileData: object): Promise<object>
+        + changeUserPassword(userId: number, currentPassword: string, newPassword: string): Promise<object>
+        + fetchPrivacySettings(userId: number): Promise<object>
+        + updatePrivacySettings(userId: number, settings: object): Promise<object>
+        + uploadAvatar(userId: number, file: File): Promise<object>
+    }
+}
+
+' 外部依赖
+package "External" {
+    class ExternalAPI {
+        + get_weather_data(city: string): object
+    }
+    
+    class FileSystem {
+        + read_file(path: string): string
+        + write_file(path: string, content: string): void
+    }
+}
+
+' 后端类
+package "Backend" {
+    ' 数据库
+    class Database {
+        - host: string
+        - user: string
+        - password: string
+        - database: string
+        + get_connection(): Connection
+        + init_db(): void
+    }
+    
+    ' 服务层
+    class UserService {
+        + hash_password(password: string): string
+        + register(username: string, password: string): object
+        + login(username: string, password: string): object
+        + get_user(user_id: number): object
+        + update_user_info(user_id: number, data: object): object
+        + change_password(user_id: number, current_password: string, new_password: string): object
+        + update_privacy_settings(user_id: number, settings: object): object
+        + log_operation(user_id: number, operation_type: string, details: string, ip_address: string, user_agent: string): void
+    }
+    
+    class AIService {
+        - api_url: string
+        - model: string
+        - max_history: number
+        - system_prompt: string
+        + chat(messages: array): object
+        - _fallback_response(messages: array): object
+    }
+    
+    class NLPService {
+        + analyze_text(text: string): object
+        + extract_keywords(text: string): array
+    }
+    
+    class TripService {
+        + create_trip(user_id: number, name: string, destination: string, days: number, notes: string): object
+        + get_user_trips(user_id: number): array
+    }
+    
+    class WeatherService {
+        + get_weather(city: string): object
+    }
+    
+    class ChatHistoryService {
+        + save_message(session_id: string, role: string, content: string, user_id: number): void
+        + get_history(session_id: string): array
+        + clear_history(session_id: string): void
+    }
+    
+    class AttractionService {
+        + get_all_attractions(): array
+    }
+    
+    ' 配置类
+    class Config {
+        - DEEPSEEK_API_URL: string
+        - DEEPSEEK_MODEL: string
+        - MAX_HISTORY_LENGTH: number
+        + get_deepseek_api_key(): string
+    }
+    
+    ' API路由
+    class APIRoutes {
+        + get_attractions(): Response
+        + chat(): Response
+        + get_chat_history(): Response
+        + clear_chat_history(): Response
+        + get_weather(): Response
+        + register(): Response
+        + login(): Response
+        + trips(): Response
+        + get_user_profile(user_id: number): Response
+        + update_user_profile(user_id: number): Response
+        + change_user_password(user_id: number): Response
+        + user_privacy_settings(user_id: number): Response
+        + upload_avatar(user_id: number): Response
+        + serve_avatar(filename: string): Response
+    }
+}
+
+' 关系
+' 前端关系
+ChatAssistant ..> APIService: uses
+WeatherCard ..> APIService: uses
+ChatAssistant ..> AuthProvider: uses
+
+' 后端关系
+UserService ..> Database: uses
+AIService ..> Config: uses
+TripService ..> Database: uses
+WeatherService ..> ExternalAPI: uses
+ChatHistoryService ..> Database: uses
+AttractionService ..> FileSystem: uses
+AIService ..> NLPService: uses
+
+APIRoutes ..> UserService: uses
+APIRoutes ..> AIService: uses
+APIRoutes ..> TripService: uses
+APIRoutes ..> WeatherService: uses
+APIRoutes ..> ChatHistoryService: uses
+APIRoutes ..> AttractionService: uses
+
+' 系统关系
+Frontend.APIService ..> Backend.APIRoutes: calls
+
+@enduml

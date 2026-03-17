@@ -1,0 +1,370 @@
+[
+  {
+    "id": 1,
+    "name": "Palace Museum",
+    "city": "Beijing",
+    "category": "Historical Culture",
+    "address": "4 Jingshan Front Street, Dongcheng District, Beijing",
+    "coordinates": {
+      "lat": 39.9163,
+      "lng": 116.3972
+    },
+    "description": "The Palace Museum, also known as the Forbidden City, was the imperial palace of the Ming and Qing dynasties in China. It is located at the center of Beijing's central axis.",
+    "opening_time": "08:30-17:00",
+    "rating": 4.9,
+    "image_url": "",
+    "ticket_price": {
+      "standard": 60,
+      "student": 30,
+      "senior": 30,
+      "child": 0,
+      "disabled": 0
+    },
+    "booking_website": "https://gugong.228.com.cn"
+  },
+  {
+    "id": 2,
+    "name": "Badaling Great Wall",
+    "city": "Beijing",
+    "category": "Natural Scenery",
+    "address": "Badaling Town, Yanqing District, Beijing",
+    "coordinates": {
+      "lat": 40.3579,
+      "lng": 116.0213
+    },
+    "description": "Badaling Great Wall is the best-preserved and most representative section of the Ming Great Wall.",
+    "opening_time": "06:30-19:00",
+    "rating": 4.8,
+    "image_url": "",
+    "ticket_price": {
+      "standard": 40,
+      "student": 20,
+      "senior": 20,
+      "child": 0,
+      "disabled": 0
+    },
+    "booking_website": "https://www.badaling.cn"
+  },
+  {
+    "id": 3,
+    "name": "Temple of Heaven",
+    "city": "Beijing",
+    "category": "Historical Culture",
+    "address": "1A Tiantan Road, Dongcheng District, Beijing",
+    "coordinates": {
+      "lat": 39.8882,
+      "lng": 116.4167
+    },
+    "description": "The Temple of Heaven was a place where emperors of the Ming and Qing dynasties worshipped the heavens and prayed for good harvests. It is the largest ancient sacrificial architectural complex in China.",
+    "opening_time": "06:00-22:00",
+    "rating": 4.7,
+    "image_url": "",
+    "ticket_price": {
+      "standard": 34,
+      "student": 17,
+      "senior": 17,
+      "child": 0,
+      "disabled": 0
+    },
+    "booking_website": "https://www.tiantanpark.com"
+  },
+  {
+    "id": 4,
+    "name": "Summer Palace",
+    "city": "Beijing",
+    "category": "Garden Landscape",
+    "address": "19 Xinjian Gongmen Road, Haidian District, Beijing",
+    "coordinates": {
+      "lat": 39.9995,
+      "lng": 116.2763
+    },
+    "description": "The Summer Palace is an imperial garden from the Qing Dynasty in China. Formerly known as the Garden of Clear Ripples, it is based on Kunming Lake and Wanshou Mountain.",
+    "opening_time": "06:30-18:00",
+    "rating": 4.8,
+    "image_url": "",
+    "ticket_price": {
+      "standard": 30,
+      "student": 15,
+      "senior": 15,
+      "child": 0,
+      "disabled": 0
+    },
+    "booking_website": "https://www.summerpalace-china.com"
+  },
+  {
+    "id": 5,
+    "name": "The Bund",
+    "city": "Shanghai",
+    "category": "Urban Landscape",
+    "address": "Zhongshan East 1st Road, Huangpu District, Shanghai",
+    "coordinates": {
+      "lat": 31.2397,
+      "lng": 121.4998
+    },
+    "description": "The Bund is a landmark landscape of Shanghai, stretching 1.5 kilometers. It faces the Huangpu River to the east and features a diverse collection of international-style architecture to the west.",
+    "opening_time": "Open all day",
+    "rating": 4.8,
+    "image_url": "",
+    "ticket_price": {
+      "standard": 0,
+      "student": 0,
+      "senior": 0,
+      "child": 0,
+      "disabled": 0
+    },
+    "booking_website": ""
+  },
+  {
+    "id": 6,
+    "name": "Oriental Pearl Tower",
+    "city": "Shanghai",
+    "category": "Modern Architecture",
+    "address": "1 Century Avenue, Pudong New Area, Shanghai",
+    "coordinates": {
+      "lat": 31.2397,
+      "lng": 121.5010
+    },
+    "description": "The Oriental Pearl Radio & Television Tower is a landmark of Shanghai. Standing at 468 meters tall, it is the third tallest tower in the world, offering a 360-degree panoramic view of Shanghai.",
+    "opening_time": "08:00-21:30",
+    "rating": 4.7,
+    "image_url": "",
+    "ticket_price": {
+      "standard": 160,
+      "student": 80,
+      "senior": 80,
+      "child": 60,
+      "disabled": 80
+    },
+    "booking_website": "https://www.orientalpearltower.com"
+  },
+  {
+    "id": 7,
+    "name": "Yu Garden",
+    "city": "Shanghai",
+    "category": "Garden Landscape",
+    "address": "132 Anren Street, Huangpu District, Shanghai",
+    "coordinates": {
+      "lat": 31.2275,
+      "lng": 121.4925
+    },
+    "description": "Yu Garden is a private garden from the Ming Dynasty, with a history of over 400 years. It features pavilions, terraces, rockeries, and ponds, representing classical Jiangnan garden architecture.",
+    "opening_time": "09:00-17:00",
+    "rating": 4.6,
+    "image_url": "",
+    "ticket_price": {
+      "standard": 40,
+      "student": 20,
+      "senior": 20,
+      "child": 0,
+      "disabled": 0
+    },
+    "booking_website": "https://www.yugarden.com.cn"
+  },
+  {
+    "id": 8,
+    "name": "Shanghai Disneyland",
+    "city": "Shanghai",
+    "category": "Theme Park",
+    "address": "310 Huangzhao Road, Chuansha Town, Pudong New Area, Shanghai",
+    "coordinates": {
+      "lat": 31.1416,
+      "lng": 121.6570
+    },
+    "description": "Shanghai Disneyland is the first Disney theme park in mainland China, featuring the tallest Fantasyland Castle in the world.",
+    "opening_time": "09:00-21:00",
+    "rating": 4.9,
+    "image_url": "",
+    "ticket_price": {
+      "standard": 399,
+      "student": 399,
+      "senior": 299,
+      "child": 299,
+      "disabled": 299
+    },
+    "booking_website": "https://www.shanghaidisneyresort.com"
+  },
+  {
+    "id": 9,
+    "name": "West Lake",
+    "city": "Hangzhou",
+    "category": "Natural Scenery",
+    "address": "Xihu District, Hangzhou, Zhejiang Province",
+    "coordinates": {
+      "lat": 30.2417,
+      "lng": 120.1490
+    },
+    "description": "West Lake is a famous scenic spot in China, featuring three islands in the lake and 'Ten Scenes of West Lake' surrounding it. It is a World Cultural Heritage Site.",
+    "opening_time": "Open all day",
+    "rating": 4.9,
+    "image_url": "",
+    "ticket_price": {
+      "standard": 0,
+      "student": 0,
+      "senior": 0,
+      "child": 0,
+      "disabled": 0
+    },
+    "booking_website": ""
+  },
+  {
+    "id": 10,
+    "name": "Lingyin Temple",
+    "city": "Hangzhou",
+    "category": "Historical Culture",
+    "address": "1 Fayun Lane, Lingyin Road, Xihu District, Hangzhou, Zhejiang Province",
+    "coordinates": {
+      "lat": 30.2384,
+      "lng": 120.0950
+    },
+    "description": "Lingyin Temple was founded in the 1st year of the Xianhe era of the Eastern Jin Dynasty. It is the earliest famous temple in Hangzhou, with a history of over 1700 years.",
+    "opening_time": "07:00-18:00",
+    "rating": 4.7,
+    "image_url": "",
+    "ticket_price": {
+      "standard": 45,
+      "student": 22,
+      "senior": 22,
+      "child": 0,
+      "disabled": 0
+    },
+    "booking_website": "https://www.lingyinsi.org"
+  },
+  {
+    "id": 11,
+    "name": "Songcheng",
+    "city": "Hangzhou",
+    "category": "Theme Park",
+    "address": "148 Zhijiang Road, Xihu District, Hangzhou, Zhejiang Province",
+    "coordinates": {
+      "lat": 30.1975,
+      "lng": 120.0399
+    },
+    "description": "Songcheng is a large theme park themed around Song Dynasty culture. 'The Romance of the Song Dynasty' is its soul.",
+    "opening_time": "10:00-21:30",
+    "rating": 4.6,
+    "image_url": "",
+    "ticket_price": {
+      "standard": 320,
+      "student": 280,
+      "senior": 280,
+      "child": 160,
+      "disabled": 160
+    },
+    "booking_website": "https://www.songcn.com"
+  },
+  {
+    "id": 12,
+    "name": "Qiandao Lake",
+    "city": "Hangzhou",
+    "category": "Natural Scenery",
+    "address": "Qiandaohu Town, Chun'an County, Hangzhou, Zhejiang Province",
+    "coordinates": {
+      "lat": 29.6135,
+      "lng": 119.0712
+    },
+    "description": "Qiandao Lake is the Xin'an River Reservoir, named after its 1078 islands. The clear lake water is known as 'the most beautiful water under heaven'.",
+    "opening_time": "08:00-17:00",
+    "rating": 4.8,
+    "image_url": "",
+    "ticket_price": {
+      "standard": 130,
+      "student": 65,
+      "senior": 65,
+      "child": 65,
+      "disabled": 65
+    },
+    "booking_website": "https://www.qdlake.com"
+  },
+  {
+    "id": 13,
+    "name": "Chengdu Research Base of Giant Panda Breeding",
+    "city": "Chengdu",
+    "category": "Animal Viewing",
+    "address": "1375 Panda Avenue, Chenghua District, Chengdu, Sichuan Province",
+    "coordinates": {
+      "lat": 30.7209,
+      "lng": 104.1057
+    },
+    "description": "The Chengdu Research Base of Giant Panda Breeding is the world's largest giant panda breeding and research institution, where you can watch giant pandas up close.",
+    "opening_time": "07:30-18:00",
+    "rating": 4.9,
+    "image_url": "",
+    "ticket_price": {
+      "standard": 58,
+      "student": 29,
+      "senior": 29,
+      "child": 0,
+      "disabled": 0
+    },
+    "booking_website": "https://www.panda.org.cn"
+  },
+  {
+    "id": 14,
+    "name": "Wuhou Shrine",
+    "city": "Chengdu",
+    "category": "Historical Culture",
+    "address": "231 Wuhou Shrine Avenue, Wuhou District, Chengdu, Sichuan Province",
+    "coordinates": {
+      "lat": 30.6476,
+      "lng": 104.0549
+    },
+    "description": "Wuhou Shrine is a memorial temple dedicated to Zhuge Liang and is also the most influential museum of Three Kingdoms relics in China.",
+    "opening_time": "08:00-18:30",
+    "rating": 4.7,
+    "image_url": "",
+    "ticket_price": {
+      "standard": 60,
+      "student": 30,
+      "senior": 30,
+      "child": 0,
+      "disabled": 0
+    },
+    "booking_website": "https://www.wuhouci.net"
+  },
+  {
+    "id": 15,
+    "name": "Jinli Ancient Street",
+    "city": "Chengdu",
+    "category": "Urban Landscape",
+    "address": "231 Wuhou Shrine Avenue Annex 1, Wuhou District, Chengdu, Sichuan Province",
+    "coordinates": {
+      "lat": 30.6487,
+      "lng": 104.0538
+    },
+    "description": "Jinli is one of the oldest and most commercial streets in Chengdu, known as the 'Chengdu version of Along the River During the Qingming Festival'.",
+    "opening_time": "Open all day",
+    "rating": 4.6,
+    "image_url": "",
+    "ticket_price": {
+      "standard": 0,
+      "student": 0,
+      "senior": 0,
+      "child": 0,
+      "disabled": 0
+    },
+    "booking_website": ""
+  },
+  {
+    "id": 16,
+    "name": "Kuanzhai Alleys",
+    "city": "Chengdu",
+    "category": "Urban Landscape",
+    "address": "127 Changshun Upper Street, Qingyang District, Chengdu, Sichuan Province",
+    "coordinates": {
+      "lat": 30.6630,
+      "lng": 104.0549
+    },
+    "description": "Kuanzhai Alleys are ancient streets from the Qing Dynasty composed of Kuan Alley, Zhai Alley, and Jing Alley, embodying Chengdu's leisurely lifestyle.",
+    "opening_time": "Open all day",
+    "rating": 4.7,
+    "image_url": "",
+    "ticket_price": {
+      "standard": 0,
+      "student": 0,
+      "senior": 0,
+      "child": 0,
+      "disabled": 0
+    },
+    "booking_website": ""
+  }
+]

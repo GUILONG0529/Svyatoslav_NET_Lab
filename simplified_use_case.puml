@@ -1,0 +1,68 @@
+@startuml
+
+left to right direction
+skinparam packageStyle rectangle
+skinparam monochrome true
+skinparam handwritten false
+
+title AI Travel Planning System - Simplified Use Case Diagram
+
+actor "Traveler" as Traveler
+actor "Development Team" as DevTeam
+actor "System Admin" as Admin
+actor "External APIs" as APIs
+
+package "AI Travel System" {
+    
+    usecase "User Authentication" as UC1
+    usecase "Explore Attractions" as UC2
+    usecase "Plan Trip" as UC3
+    usecase "AI Assistant" as UC4
+    usecase "Weather Information" as UC5
+    usecase "System Management" as UC6
+    usecase "API Integration" as UC7
+}
+
+' Relationships
+Traveler --> UC1
+Traveler --> UC2
+Traveler --> UC3
+Traveler --> UC4
+Traveler --> UC5
+
+DevTeam --> UC3
+DevTeam --> UC4
+DevTeam --> UC7
+
+Admin --> UC6
+Admin --> UC1
+
+APIs --> UC4
+APIs --> UC5
+
+' Include relationships
+UC3 ..> UC2 : <<includes>>
+UC3 ..> UC5 : <<includes>>
+UC4 ..> UC7 : <<includes>>
+UC5 ..> UC7 : <<includes>>
+
+note right of Traveler
+  End user of the system
+end note
+
+note left of DevTeam
+  Develops and maintains
+  the application
+end note
+
+note bottom of Admin
+  Manages system
+  users and settings
+end note
+
+note right of APIs
+  DeepSeek API
+  Weather API
+end note
+
+@enduml

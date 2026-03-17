@@ -1,0 +1,159 @@
+@startuml
+
+skinparam backgroundColor #FEFEFE
+skinparam handwritten false
+skinparam monochrome false
+skinparam usecase {
+    BackgroundColor<<Primary>> #E6F3FF
+    BackgroundColor<<Secondary>> #F0F7FF
+    BackgroundColor<<Support>> #FAFCFF
+    BorderColor<<Primary>> #3399FF
+    BorderColor<<Secondary>> #66B2FF
+    BorderColor<<Support>> #99CCFF
+}
+
+title AI-Driven Travel Planning Website - Business Use Case Diagram
+
+actor "Traveler" as Traveler
+actor "AI Travel Assistant" as AI
+actor "Weather Service API" as WeatherAPI
+actor "DeepSeek API" as DeepSeekAPI
+actor "MySQL Database" as Database
+
+package "AI Travel Platform" {
+    
+    package "User Management" {
+        usecase "Register New Account" as UC1 <<Primary>>
+        usecase "User Login" as UC2 <<Primary>>
+        usecase "User Logout" as UC3 <<Secondary>>
+        usecase "View User Profile" as UC4 <<Primary>>
+        usecase "Edit Personal Information" as UC5 <<Secondary>>
+        usecase "Upload Profile Avatar" as UC6 <<Support>>
+        usecase "Change Password" as UC7 <<Support>>
+        usecase "Configure Privacy Settings" as UC8 <<Support>>
+    }
+    
+    package "Attraction Exploration" {
+        usecase "Browse Attractions List" as UC9 <<Primary>>
+        usecase "Search Attractions" as UC10 <<Secondary>>
+        usecase "View Attraction Details" as UC11 <<Primary>>
+        usecase "Filter Attractions by City" as UC12 <<Secondary>>
+    }
+    
+    package "Trip Planning" {
+        usecase "Create New Trip Plan" as UC13 <<Primary>>
+        usecase "Select Destination" as UC14 <<Secondary>>
+        usecase "Set Trip Duration" as UC15 <<Secondary>>
+        usecase "Generate AI Itinerary" as UC16 <<Primary>>
+        usecase "Edit Trip Plan" as UC17 <<Secondary>>
+        usecase "Save Trip Plan" as UC18 <<Primary>>
+        usecase "View Saved Trips" as UC19 <<Primary>>
+        usecase "View Trip on Map" as UC20 <<Secondary>>
+    }
+    
+    package "AI Assistant" {
+        usecase "Chat with AI Assistant" as UC21 <<Primary>>
+        usecase "Get Attraction Recommendations" as UC22 <<Secondary>>
+        usecase "Ask Travel Questions" as UC23 <<Secondary>>
+        usecase "Get Itinerary Suggestions" as UC24 <<Secondary>>
+    }
+    
+    package "Weather Information" {
+        usecase "Check Current Weather" as UC25 <<Primary>>
+        usecase "View Weather Forecast" as UC26 <<Secondary>>
+        usecase "Get Weather for Destination" as UC27 <<Secondary>>
+    }
+    
+    package "System Services" {
+        usecase "Log User Operations" as UC28 <<Support>>
+        usecase "Cache Weather Data" as UC29 <<Support>>
+        usecase "Store Chat History" as UC30 <<Support>>
+    }
+}
+
+' Traveler relationships
+Traveler --> UC1
+Traveler --> UC2
+Traveler --> UC3
+Traveler --> UC4
+Traveler --> UC5
+Traveler --> UC6
+Traveler --> UC7
+Traveler --> UC8
+Traveler --> UC9
+Traveler --> UC10
+Traveler --> UC11
+Traveler --> UC12
+Traveler --> UC13
+Traveler --> UC14
+Traveler --> UC15
+Traveler --> UC16
+Traveler --> UC17
+Traveler --> UC18
+Traveler --> UC19
+Traveler --> UC20
+Traveler --> UC21
+Traveler --> UC22
+Traveler --> UC23
+Traveler --> UC24
+Traveler --> UC25
+Traveler --> UC26
+Traveler --> UC27
+
+' AI relationships
+UC21 ..> DeepSeekAPI : <<uses>>
+UC16 ..> AI : <<uses>>
+UC22 ..> AI : <<uses>>
+UC24 ..> AI : <<uses>>
+AI --> DeepSeekAPI
+
+' Weather relationships
+UC25 ..> WeatherAPI : <<uses>>
+UC26 ..> WeatherAPI : <<uses>>
+UC27 ..> WeatherAPI : <<uses>>
+
+' Database relationships
+UC1 ..> Database : <<stores>>
+UC2 ..> Database : <<authenticates>>
+UC4 ..> Database : <<retrieves>>
+UC5 ..> Database : <<updates>>
+UC6 ..> Database : <<stores>>
+UC7 ..> Database : <<updates>>
+UC8 ..> Database : <<stores>>
+UC18 ..> Database : <<stores>>
+UC19 ..> Database : <<retrieves>>
+UC28 ..> Database : <<logs>>
+UC30 ..> Database : <<stores>>
+
+' Include relationships
+UC5 ..> UC4 : <<includes>>
+UC13 ..> UC14 : <<includes>>
+UC13 ..> UC15 : <<includes>>
+UC16 ..> UC11 : <<includes>>
+UC16 ..> UC25 : <<includes>>
+UC21 ..> UC22 : <<includes>>
+UC21 ..> UC23 : <<includes>>
+UC21 ..> UC24 : <<includes>>
+UC25 ..> UC29 : <<includes>>
+
+note right of UC16
+  Generates daily
+  itinerary with
+  attractions & weather
+end note
+
+note bottom of UC21
+  Natural language
+  conversation with
+  context awareness
+end note
+
+note left of Database
+  Tables:
+  - users
+  - trips
+  - chat_history
+  - user_operation_logs
+end note
+
+@enduml

@@ -1,0 +1,124 @@
+@startuml
+
+' ====== AI Trip Website 合作关系图表 ======
+
+' 定义参与者
+actor 用户 as User
+participant 前端界面 as Frontend
+participant API路由 as API
+participant AI服务 as AIService
+participant 用户服务 as UserService
+participant 行程服务 as TripService
+participant 天气服务 as WeatherService
+participant 景点服务 as AttractionService
+participant 聊天历史服务 as ChatHistoryService
+participant 数据库 as Database
+participant DeepSeekAPI as DeepSeek
+
+' 设置样式
+skinparam participant {
+  BackgroundColor #F4F6F8
+  BorderColor #4285F4
+  FontName Arial
+  FontSize 12
+}
+
+skinparam actor {
+  BackgroundColor #E8F0FE
+  BorderColor #4285F4
+  FontName Arial
+  FontSize 12
+}
+
+skinparam database {
+  BackgroundColor #E8F5E8
+  BorderColor #34A853
+  FontName Arial
+  FontSize 12
+}
+
+skinparam note {
+  BackgroundColor #FFF3CD
+  BorderColor #FFC107
+  FontName Arial
+  FontSize 11
+}
+
+' 主要业务流程：用户登录
+User -> Frontend: 1. 打开登录页面
+Frontend -> User: 2. 显示登录表单
+User -> Frontend: 3. 输入用户名和密码
+Frontend -> API: 4. 发送登录请求
+API -> UserService: 5. 调用登录服务
+UserService -> Database: 6. 查询用户信息
+Database --> UserService: 7. 返回用户数据
+UserService --> API: 8. 返回登录结果
+API --> Frontend: 9. 返回登录响应
+Frontend --> User: 10. 显示登录结果
+
+' 主要业务流程：行程规划
+User -> Frontend: 11. 打开行程规划页面
+Frontend -> User: 12. 显示行程规划表单
+User -> Frontend: 13. 输入行程信息
+Frontend -> API: 14. 发送行程创建请求
+API -> TripService: 15. 调用行程创建服务
+TripService -> Database: 16. 保存行程数据
+Database --> TripService: 17. 确认保存成功
+TripService --> API: 18. 返回行程创建结果
+API --> Frontend: 19. 返回行程创建响应
+Frontend --> User: 20. 显示行程创建结果
+
+' 主要业务流程：AI助手交互
+User -> Frontend: 21. 打开AI助手界面
+Frontend -> User: 22. 显示聊天界面
+User -> Frontend: 23. 输入问题
+Frontend -> API: 24. 发送聊天请求
+API -> ChatHistoryService: 25. 保存用户消息
+ChatHistoryService -> Database: 26. 存储聊天记录
+Database --> ChatHistoryService: 27. 确认存储成功
+API -> ChatHistoryService: 28. 获取聊天历史
+ChatHistoryService -> Database: 29. 查询聊天记录
+Database --> ChatHistoryService: 30. 返回聊天历史
+API -> AIService: 31. 调用AI服务
+AIService -> DeepSeek: 32. 发送API请求
+DeepSeek --> AIService: 33. 返回AI响应
+AIService --> API: 34. 返回AI结果
+API -> ChatHistoryService: 35. 保存AI回复
+ChatHistoryService -> Database: 36. 存储AI回复
+Database --> ChatHistoryService: 37. 确认存储成功
+API --> Frontend: 38. 返回聊天响应
+Frontend --> User: 39. 显示AI回复
+
+' 主要业务流程：天气查询
+User -> Frontend: 40. 请求天气信息
+Frontend -> API: 41. 发送天气查询请求
+API -> WeatherService: 42. 调用天气服务
+WeatherService --> API: 43. 返回天气数据
+API --> Frontend: 44. 返回天气响应
+Frontend --> User: 45. 显示天气信息
+
+' 主要业务流程：景点查询
+User -> Frontend: 46. 请求景点信息
+Frontend -> API: 47. 发送景点查询请求
+API -> AttractionService: 48. 调用景点服务
+AttractionService --> API: 49. 返回景点数据
+API --> Frontend: 50. 返回景点响应
+Frontend --> User: 51. 显示景点信息
+
+' 依赖关系说明
+note right of API
+  API路由模块是核心枢纽，
+  负责处理所有HTTP请求并分发到各个服务
+end note
+
+note bottom of AIService
+  AI服务依赖于外部DeepSeek API，
+  提供智能旅行助手功能
+end note
+
+note left of Database
+  数据库存储所有业务数据，
+  包括用户信息、行程数据和聊天记录
+end note
+
+@enduml

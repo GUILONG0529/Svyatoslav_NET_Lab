@@ -1,0 +1,87 @@
+@startuml
+
+skinparam backgroundColor #FEFEFE
+skinparam handwritten false
+skinparam monochrome false
+skinparam usecase {
+    BackgroundColor<<Primary>> #E6F3FF
+    BackgroundColor<<Secondary>> #F0F7FF
+    BorderColor<<Primary>> #3399FF
+    BorderColor<<Secondary>> #66B2FF
+}
+
+title AI Travel Planning System - Simplified Business Use Case Diagram
+
+actor "Traveler" as Traveler
+actor "Development Team" as DevTeam
+actor "System Admin" as Admin
+actor "External APIs" as APIs
+
+package "Business Functions" {
+    
+    package "User Services" {
+        usecase "Register & Login" as UC1 <<Primary>>
+        usecase "Manage Profile" as UC2 <<Secondary>>
+    }
+    
+    package "Travel Services" {
+        usecase "Browse Attractions" as UC3 <<Primary>>
+        usecase "Plan Trip" as UC4 <<Primary>>
+        usecase "AI Assistance" as UC5 <<Primary>>
+        usecase "Weather Check" as UC6 <<Secondary>>
+    }
+    
+    package "System Services" {
+        usecase "System Administration" as UC7 <<Primary>>
+        usecase "API Management" as UC8 <<Primary>>
+        usecase "Performance Monitoring" as UC9 <<Secondary>>
+    }
+}
+
+' Relationships
+Traveler --> UC1
+Traveler --> UC2
+Traveler --> UC3
+Traveler --> UC4
+Traveler --> UC5
+Traveler --> UC6
+
+DevTeam --> UC4
+DevTeam --> UC5
+DevTeam --> UC8
+DevTeam --> UC9
+
+Admin --> UC7
+Admin --> UC1
+
+APIs --> UC5
+APIs --> UC6
+
+' Include relationships
+UC4 ..> UC3 : <<includes>>
+UC4 ..> UC6 : <<includes>>
+UC5 ..> UC8 : <<includes>>
+UC6 ..> UC8 : <<includes>>
+
+note right of Traveler
+  End user interacting
+  with the system
+end note
+
+note left of DevTeam
+  Develops features
+  and maintains system
+end note
+
+note bottom of Admin
+  Manages system
+  security and users
+end note
+
+note right of APIs
+  Provides external
+  services for AI
+  and weather data
+end note
+
+@enduml
